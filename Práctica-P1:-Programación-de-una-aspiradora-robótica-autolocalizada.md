@@ -10,12 +10,15 @@ Con nuestro mapa ya erosionado, lo que haremos sera celdillas de 28x28, ni tan g
 
 Ahora para definir que celdas ya fueron recorridas y cuales son puntos de retorno he usado los siguientes colores:
 
-(Insertar foto)
+(Insertar foto mapa grid)
 
 Los puntos de retorno son todos los puntos alrededor de la ubicación del robot que estén disponibles, es decir, que se puedan visitar y no sean obstáculos, sin contar las diagonales. Estos puntos servirán para que una vez que el robot no tenga ninguna dirección disponible alrededor suya, vaya al punto de retorno mas cercano donde volver a empezar con el algoritmo BSA.
 
 # Transformada de gazebo al grid
+El punto que se obtiene de gazebo no concuerda con la imagen del mapa, para ello tenemos que hacer una transformación de los puntos mediante una ecuación de ajuste lineal. Para ello me ayude de Geogebra, donde usando varios puntos del mapa, como esquinas y zonas que puedas ser problemáticas, obtuve las ecuaciones para encontrar la x y la y correspondiente al mapa Grid.
+
+(Insertar ecuaciones)
+(Insertar imagen de puntos)
 
 
-
-#Algortimo de cobertura 
+# Algortimo de cobertura 
