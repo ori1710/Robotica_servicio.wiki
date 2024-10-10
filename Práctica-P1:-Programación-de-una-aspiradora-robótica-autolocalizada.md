@@ -28,7 +28,7 @@ Y_grid = 3.48*y_gazebo + 14.72
 
 El algoritmo usado para recorrer el mapa es el algoritmo de BSA, que está basado en prioridades haciendo espirales. En este caso la prioridad está definida principalmente hacia el norte, sino está disponible será hacia el este, sino hacia el sur y por último al oeste. Al final no termina haciendo espirales como tal, sino por cómo está definido las prioridades termina yendo de arriba a abajo como se muestra en la siguiente imagen:
 
-![](https://github.com/ori1710/Robotica_servicio/blob/main/Recursos/BSA.JPG)
+![](https://github.com/ori1710/Robotica_servicio/blob/main/Recursos/BSA.jpg)
 
 De esta manera me he asegurado de limpiar zonas completas antes de abandonarlas. 
 Mi forma de ejecutar el algoritmo es ir calculando casilla por casilla viendo hacia que dirección ir, ya que si el mapa fuera dinámico, que los obstáculos cambien por ejemplo, podría evitarlos, para ello también tendría que usar el láser para modificar el mapa y no pasar por esa zona. Si tuviera una ruta ya definida y se me genera un obstáculo al frente tendría que recalcular la ruta para evitarlo.
