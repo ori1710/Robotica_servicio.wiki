@@ -12,7 +12,9 @@ Con nuestro mapa ya erosionado, lo que haremos sera celdillas de 28x28, ni tan g
 
 Ahora para definir que celdas ya fueron recorridas y cuales son puntos de retorno he usado los siguientes colores:
 
-![](https://github.com/ori1710/Robotica_servicio/blob/main/Recursos/Colores.jpg)
+![](https://github.com/ori1710/Robotica_servicio/blob/mai
+[prueba_completa_17.webm](https://github.com/user-attachments/assets/79416a40-9c1d-4d40-a33f-5bc8cef04c7f)
+n/Recursos/Colores.jpg)
 
 Los puntos de retorno son todos los puntos alrededor de la ubicación del robot que estén disponibles, es decir, que se puedan visitar y no sean obstáculos, sin contar las diagonales. Estos puntos servirán para que una vez que el robot no tenga ninguna dirección disponible alrededor suya, vaya al punto de retorno mas cercano donde volver a empezar con el algoritmo BSA.
 
@@ -90,4 +92,4 @@ Teniendo controlado el giro solo me queda comprobar mi ubicación mientras va av
 Para finalizar, dejo un vídeo con todo el recorrido hecho. Probando diferentes parámetros de PID y de velocidades, como máximo  obtuve 28 minutos y como mínimo obtuve 17 minutos, que es el que se muestra en el siguiente vídeo:
 
 
-![][prueba_completa_17.webm](https://github.com/ori1710/Robotica_servicio/blob/main/Recursos/prueba_completa_17.webm)
+[prueba_completa_17.webm](https://github.com/user-attachments/assets/cbf44a58-f9c8-41c9-afa2-8a4e8bb0c8c3)
