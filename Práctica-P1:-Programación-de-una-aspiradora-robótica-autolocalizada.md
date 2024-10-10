@@ -90,4 +90,4 @@ Teniendo controlado el giro solo me queda comprobar mi ubicación mientras va av
 Para finalizar, dejo un vídeo con todo el recorrido hecho. Probando diferentes parámetros de PID y de velocidades, como máximo  obtuve 28 minutos y como mínimo obtuve 17 minutos, que es el que se muestra en el siguiente vídeo:
 
 
-![](https://github.com/ori1710/Robotica_servicio/blob/main/Recursos/Gradiente.png)
+![](https://github.com/ori1710/Robotica_servicio/blob/main/Recursos/prueba_completa_17.webm)
