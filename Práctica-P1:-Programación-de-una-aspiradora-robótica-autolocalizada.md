@@ -28,7 +28,7 @@ Y_grid = 3.48*y_gazebo + 14.72
 
 # Algortimo de cobertura 
 
-El algoritmo usado para recorrer el mapa es el algoritmo de BSA, que está basado en prioridades haciendo espirales. En este caso la prioridad está definida principalmente hacia el norte, sino está disponible será hacia el este, sino hacia el sur y por último al oeste. Al final no termina haciendo espirales como tal, sino por cómo está definido las prioridades termina yendo de arriba a abajo como se muestra en la siguiente imagen:
+El algoritmo usado para recorrer el mapa es el algoritmo de BSA, que está basado en prioridades haciendo espirales. En este caso la prioridad está definida principalmente hacia el norte, sino está disponible será hacia el este, sino hacia el sur y por último al oeste. Al final no termina haciendo espirales como tal, sino por cómo está definido las prioridades termina yendo de arriba a abajo como se muestra en la siguiente imagen, donde lo verde es la ruta para ir al punto de retorno y lo rosado la ruta que sigue el algoritmo:
 
 ![](https://github.com/ori1710/Robotica_servicio/blob/main/Recursos/BSA.jpg)
 
