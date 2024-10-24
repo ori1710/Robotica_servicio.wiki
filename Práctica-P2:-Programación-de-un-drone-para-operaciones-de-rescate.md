@@ -78,7 +78,7 @@ Con el punto rotado, ya puedo dibujar el cuadrado en la imagen original:
 
 Solo queda guardar la ubicación de las personas que voy encontrando y enviarlas al equipo de rescate, pero sin repetir a la persona, es decir, una vez encontrada, sólo informo una vez aunque me la vuelva a encontrar. Para esto lo que hago es crear una lista donde voy guardando las coordenadas de donde se encuentra el dron al momento de encontrar una persona. La siguiente persona que encuentro, reviso sus coordenadas y veo si ya no la había encontrado antes, si no esta guardado, mando su ubicación. 
 
-El dron, como se va moviendo, puedo llegar a ver a la misma persona pero desde ubicaciones diferentes. Para solucionar esto he usado un rango de tolerancia em el que si mi ubicación esta dentro de este rango pues la considero la misma persona. Este no es perfecto ya que en algunas ocasiones puede llegar a identificar dos veces la misma persona porque se ve desde puntos muy alejados, pero prefiero que se repita la misma persona a que llegue a confundir una persona con otra.
+El dron, como se va moviendo, puedo llegar a ver a la misma persona pero desde ubicaciones diferentes. Para solucionar esto, he usado un rango de tolerancia en el que, si mi ubicación esta dentro de este rango pues la considero la misma persona. Este no es perfecto, ya que en algunas ocasiones puede llegar a identificar dos veces la misma persona porque se ve desde puntos muy alejados, pero prefiero que se repita la misma persona a que llegue a confundir una persona con otra.
 
 # Conclusión
 
