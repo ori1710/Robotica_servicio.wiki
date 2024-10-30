@@ -10,3 +10,4 @@ Cada página estará dedicada a una práctica en particular, donde detallaré pa
 
 1. [Práctica P1: Programación de una aspiradora robótica autolocalizada](https://github.com/ori1710/Robotica_servicio/wiki/Pr%C3%A1ctica-P1:-Programaci%C3%B3n-de-una-aspiradora-rob%C3%B3tica-autolocalizada)
 2. [Práctica P2: Programación de un drone para operaciones de rescate](https://github.com/ori1710/Robotica_servicio/wiki/Pr%C3%A1ctica-P2:-Programaci%C3%B3n-de-un-drone-para-operaciones-de-rescate)
+2. [Práctica P3: Programación de un coche autónomo](p3)
