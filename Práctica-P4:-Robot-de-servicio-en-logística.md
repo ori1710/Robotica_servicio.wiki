@@ -131,7 +131,7 @@ El sistema de obtención del path no siempre acierta y presenta muchos fallos, s
 ![correcion](https://github.com/user-attachments/assets/c16761bb-4fef-4954-a0dc-fdd890b3e977)
 </div>
 
-Por este mismo problema, en el mejor de los casos se lograba mover dos o tres estanterías, aunque no siempre se calculaba la mejor ruta. Además, mientras se transportan los estantes, estos se van moviendo poco a poco debido al andar brusco del robot, que tampoco logra centrarse adecuadamente en el centro de la estantería antes de elevarla. Esto provoca que al dejar el estante en la zona de descarga, haya que moverlo manualmente. Si el robot tuviera, por ejemplo, un láser, podría esquivar las patas de los estantes al dejarlos o actualizar el mapa para poder calcular una mejor ruta.
+Por este mismo problema, en el mejor de los casos se lograba mover dos o tres estanterías, aunque no siempre se calculaba la mejor ruta. Además, mientras se transportan los estantes, estos se van moviendo poco a poco debido al andar brusco del robot, que tampoco logra centrarse adecuadamente en el centro de la estantería antes de elevarla. Si el robot tuviera, por ejemplo, un láser, podría esquivar las patas de los estantes al dejarlos o actualizar el mapa para poder calcular una mejor ruta. Esto provoca que al dejar el estante en la zona de descarga, haya que moverlo manualmente.
 
 https://github.com/user-attachments/assets/9638ffdd-429d-4128-9583-ae43c3cdeb39
 
