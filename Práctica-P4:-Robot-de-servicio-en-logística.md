@@ -111,7 +111,7 @@ En estos estados se obtiene la ruta hasta el objetivo, uno será un estante y ot
 
 #### GO_TO_PALET / UNLOADING_ZONE
 
-El código de estos dos estados es el mismo pero dependiendo de en que estado este el siguiente será LOAD_PALET o UNLOAD_PALET. En este estado lo que se hace es ir recorriendo todos los puntos obtenidos en el path del estado anterior, se va comprobando en todo momento la cercania a cada punto hasta estar lo suficientemente cerca para ir al siguiente punto; Cuando ya es el último punto, ya pasamos al siguiente estado.
+El código de estos dos estados es el mismo pero dependiendo de en que estado este el siguiente será LOAD_PALET o UNLOAD_PALET. En este estado, lo que se hace es ir recorriendo todos los puntos obtenidos en el path del estado anterior, se va comprobando en todo momento la cercania a cada punto hasta estar lo suficientemente cerca para ir al siguiente punto; Cuando ya es el último punto, pasamos al siguiente estado.
 
 #### LOAD_PALET / UNLOAD_PALET
 
@@ -130,7 +130,7 @@ El sistema de conseguir el path no siempre acierta y da muchos fallos, sobre tod
 ![correcion](https://github.com/user-attachments/assets/c16761bb-4fef-4954-a0dc-fdd890b3e977)
 </div>
 
-Por este mismo problema, en el mejor de los casos podía mover dos o tres estanterías, aunque no siempre calcula tampoco la mejor ruta. Además, mientras carga con los estantes, estos se van moviendo poco a poco por el andar brusco del robot y que no logra centrarse en el centro de la estanteria antes de elevarla, haciendo que cuando deje el estante en la zona de descarga tenga que moverla manualmente, ya que si tuviera laser por ejemplo podría esquivar las patas de los estantes al dejarlo o actualizar el mapa para poder calcular una ruta mejor.
+Por este mismo problema, en el mejor de los casos podía mover dos o tres estanterías, aunque no siempre calcula tampoco la mejor ruta. Además, mientras carga con los estantes, estos se van moviendo poco a poco por el andar brusco del robot y que no logra centrarse en el centro de la estanteria antes de elevarla, haciendo que cuando deje el estante en la zona de descarga tenga que moverla manualmente, si tuviera laser por ejemplo podría esquivar las patas de los estantes al dejarlo o actualizar el mapa para poder calcular una ruta mejor.
 
 https://github.com/user-attachments/assets/9638ffdd-429d-4128-9583-ae43c3cdeb39
 
