@@ -3,7 +3,8 @@
 El objetivo de esta práctica es implementar la lógica que permite a un robot logístico entregar estanterías en el lugar requerido utilizando su ubicación. El robot cuenta con un mapa y conoce su ubicación actual en él. El objetivo principal será encontrar el camino más corto para completar la tarea.
 
 # Escenario
-El robot que se usa es un robot de tracción diferencial y dispone de una plataforma elevadora que mide 0.3x0.3 metros que se encuentra en el almacén 1 que consta con 6 estanterías ubicadas en las siguientes coordenadas con su correspondientes coordenadas en píxeles de la imagen del mapa dado:
+El robot que se usa es un robot de tracción diferencial y dispone de una plataforma elevadora que mide 0.3x0.3 metros. Se encuentra en el almacén 1, el cual consta de 6 estanterías ubicadas en las siguientes coordenadas, con sus correspondientes coordenadas en píxeles en la imagen del mapa dado:
+
 <div align="center">
 
 | Coordenadas Reales (x, y) | Coordenadas Pixel (x, y) |
@@ -17,11 +18,11 @@ El robot que se usa es un robot de tracción diferencial y dispone de una plataf
 
 </div>
 
-La zona de descarga de las estanterías será las mismas coordeadas reales en "y" pero la "x" será para las primeras 3 "-1" y las otras tres "0", para que queden tres abajo y tres arriba.
+La zona de descarga de las estanterías será la misma coordenada real en "y", pero la "x" será "-1" para las tres primeras y "0" para las otras tres, de modo que queden tres estanterías abajo y tres arriba.
 
 # Open Motion Planning Library
 
-OMPL es una biblioteca para la planificación de movimiento basada en muestreo, que ofrece muchos algoritmos de planificación de última generación como PRM, RRT, KPIECE, etc. En nuestro caso hemos usado SORRTstar. Donde algunas claves de este son State Validaty Checker, Planner y el Path que lo obtenemos con lo siguiente:
+OMPL es una biblioteca para la planificación de movimiento basada en muestreo, que ofrece muchos algoritmos de planificación de última generación como PRM, RRT, KPIECE, etc. En nuestro caso hemos usado SORRTstar, cuyas claves principales son el State Validity Checker, el Planner y el Path, que lo obtenemos con lo siguiente:
 
 ```py
 def isStateValid(state):
@@ -87,7 +88,7 @@ def plan(target, size):
     return None
 ```
 
-Con esto obtenemos una secuencia de coordenadas a seguir para llegar al destino, asegurandonos de no ir por zonas donde nuestro robot no puede pasar, por ejemplo entre las patas de los estantes que es muy cerrado haciendonos ir por un lateral.
+Con esto obtenemos una secuencia de coordenadas a seguir para llegar al destino, asegurándonos de no pasar por zonas donde nuestro robot no puede circular, por ejemplo, entre las patas de los estantes, que es un espacio muy estrecho. Por eso se opta por ir por un lateral.
 
 <div align="center">
 
@@ -96,7 +97,7 @@ Con esto obtenemos una secuencia de coordenadas a seguir para llegar al destino,
 
 # Máquina de estados
 
-Para resolver esta práctica se ha usado una máquina de estados que son los siguientes:
+Para resolver esta práctica se ha usado una máquina de estados, que son los siguientes:
 * GET_PATH_TO_PALET 
 * GO_TO_PALET
 * LOAD_PALET 
@@ -107,30 +108,30 @@ Para resolver esta práctica se ha usado una máquina de estados que son los sig
 
 #### GET_PATH_TO_PALET / UNLOADING_ZONE
 
-En estos estados se obtiene la ruta hasta el objetivo, uno será un estante y otro un punto en la zona de descarga. En el caso de TO_PALET siempre se hace que el robot mire hacia el norte antes de obtener la ruta, ya que asi puede calcular la ruta mas óptima ya que las rutas que calcula no hace que gire sobre si mismo haciendo que tenga que desplazarse mas.
+En estos estados se obtiene la ruta hasta el objetivo: uno será un estante y otro un punto en la zona de descarga. En el caso de TO_PALET, siempre se hace que el robot mire hacia el norte antes de obtener la ruta, ya que así puede calcular una ruta más óptima. Esto se debe a que los caminos generados no implican que el robot gire sobre sí mismo, evitando desplazamientos innecesarios.
 
 #### GO_TO_PALET / UNLOADING_ZONE
 
-El código de estos dos estados es el mismo pero dependiendo de en que estado este el siguiente será LOAD_PALET o UNLOAD_PALET. En este estado, lo que se hace es ir recorriendo todos los puntos obtenidos en el path del estado anterior, se va comprobando en todo momento la cercania a cada punto hasta estar lo suficientemente cerca para ir al siguiente punto; Cuando ya es el último punto, pasamos al siguiente estado.
+El código de estos dos estados es el mismo, pero dependiendo del estado actual, el siguiente será LOAD_PALET o UNLOAD_PALET. En este estado, se recorre cada punto obtenido en el path del estado anterior. Se va comprobando en todo momento la cercanía a cada punto hasta estar lo suficientemente cerca como para avanzar al siguiente. Cuando ya se ha alcanzado el último punto, se pasa al siguiente estado.
 
 #### LOAD_PALET / UNLOAD_PALET
 
-Sube o baja la plataforma para mover la estantería. Antes se subir la plataforma nos aseguramos de mirar hacia el sur para evitar girar el estante o elevar el estante desde otro ángulo y poder andar con el de forma más segura. Al dejar el estante en la zona de descarga da igual en que orientación quede aunque las primeras tres quedan medianamente verticales y las otras tres horizontales.
+Este estado sube o baja la plataforma para mover la estantería. Antes de subir la plataforma, nos aseguramos de que el robot mire hacia el sur, para evitar girar el estante o elevarlo desde otro ángulo, lo que permite transportarlo de forma más segura. Al dejar el estante en la zona de descarga, no importa en qué orientación quede, aunque las tres primeras quedan medianamente verticales y las otras tres, horizontales.
 
 #### LEAVING_LOADING_ZONE 
 
-Este estado hace que el robot avance hacia delante sin tener en cuenta el mapa ya que si le ponemos que calcule la ruta desde donde alza el estante, hace que rodee los puntos del mapa (que serian las patas del estante), haciendo que se desplace más y haciendo que pueda chocar la estantería que tenemos con la de al lado. Si nos movemos un poco hacia delante podemos evitar giros y desplazarnos demás.
+Este estado hace que el robot avance hacia delante sin tener en cuenta el mapa, ya que si le indicamos que calcule la ruta desde donde alza el estante, tenderá a rodear los puntos del mapa (que serían las patas del estante), lo que genera desplazamientos innecesarios y puede provocar choques con las estanterías cercanas. Si nos movemos un poco hacia delante, podemos evitar estos giros y desplazamientos extra.
 
 # Conclusión
 
-El sistema de conseguir el path no siempre acierta y da muchos fallos, sobre todo al calcular el destino final, que aunque se imprima siempre el mismo punto final, el calculador no hace bien el path:
+El sistema de obtención del path no siempre acierta y presenta muchos fallos, sobre todo al calcular el destino final. Aunque se imprima siempre el mismo punto final, el planificador no genera correctamente el path:
 
 <div align="center">
 
 ![correcion](https://github.com/user-attachments/assets/c16761bb-4fef-4954-a0dc-fdd890b3e977)
 </div>
 
-Por este mismo problema, en el mejor de los casos podía mover dos o tres estanterías, aunque no siempre calcula tampoco la mejor ruta. Además, mientras carga con los estantes, estos se van moviendo poco a poco por el andar brusco del robot y que no logra centrarse en el centro de la estanteria antes de elevarla, haciendo que cuando deje el estante en la zona de descarga tenga que moverla manualmente, si tuviera laser por ejemplo podría esquivar las patas de los estantes al dejarlo o actualizar el mapa para poder calcular una ruta mejor.
+Por este mismo problema, en el mejor de los casos se lograba mover dos o tres estanterías, aunque no siempre se calculaba la mejor ruta. Además, mientras se transportan los estantes, estos se van moviendo poco a poco debido al andar brusco del robot, que tampoco logra centrarse adecuadamente en el centro de la estantería antes de elevarla. Esto provoca que al dejar el estante en la zona de descarga, haya que moverlo manualmente. Si el robot tuviera, por ejemplo, un láser, podría esquivar las patas de los estantes al dejarlos o actualizar el mapa para poder calcular una mejor ruta.
 
 https://github.com/user-attachments/assets/9638ffdd-429d-4128-9583-ae43c3cdeb39
 
