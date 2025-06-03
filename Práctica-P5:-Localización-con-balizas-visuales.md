@@ -93,3 +93,10 @@ T_map_tag = np.array([
 ```
 
 ### 4. Conseguimos la matriz de transformación del mapa a la cámara obteniendo posición y orientación del robot.
+
+
+
+# Conclusión
+[final_1.webm](https://github.com/user-attachments/assets/a39837be-cf00-4d8f-94b3-a7a361aa6e22)
+
+[final_2.webm](https://github.com/user-attachments/assets/fbac1c29-7fdd-4059-a2ac-8c3ae03fd457)
