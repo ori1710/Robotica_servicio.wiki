@@ -26,7 +26,7 @@ Los AprilTags están situadas a 0,8 metros de altura y tienen un tamaño de 0,3 
 
 # Movimiento del robot
 
-Como en esta práctica lo importante es ubicarnos viendo los AprilTags, el movimiento del robot es simple, solo hacemos que avance y gire por un tiempo, haciendo un círculo. Si tuvieramos algún otro sensor, pudieramos hacer un choca-gira para hacer el movimiento más random. 
+Como en esta práctica lo importante es ubicarnos viendo los AprilTags, el movimiento del robot es simple: solo hacemos que avance y gire por un tiempo, formando un círculo. Si tuviéramos algún otro sensor, podríamos hacer un choca-gira para que el movimiento sea más aleatorio.
 
 # Obtención de la posición
 
@@ -38,7 +38,7 @@ Para obtener la posición se tienen que seguir los siguientes pasos:
 
 ### 1. Detectar e identificar las balizas.
 
-Este es el paso más sencillo donde solo tenemos qui obtener la imagen, transformarla a escala de grises y usar ```detector.detect(gray)```, que en caso de ver alguna baliza nos devolverá los datos del AprilTag.
+Este es el paso más sencillo donde solo tenemos qui obtener la imagen, transformarla a escala de grises y usar ```detector.detect(gray)```, que, en caso de ver alguna baliza, nos devolverá los datos del AprilTag.
 
 ### 2. Usar PnP (Perspective-n-Point) de OpenCV para estimar la posición relativa 3D entre la cámara y la baliza observada.
 
@@ -68,11 +68,11 @@ image_points = np.array([ptA, ptB, ptC, ptD], dtype="double")
 ```
 Además, usamos `cv2.SOLVEPNP_IPPE_SQUARE` que es un algoritmo especializado para objetos cuadrados planos.
 
-Al usar `cv2.solvePnP`, este nos devuelve dos vectores, rvec y tvec, rotación y traslación, con la cual construimos la matriz RT de la cámara al tag, que para hacerlo, primero tenemos que convertir el vector de rotación a una matriz cuadrada de 3x3 con `cv2.Rodrigues(rvec)`y nos aseguramos que el vector tvec tiene la forma (3, 1), ya con esto hacemos la matriz `T_cam_tag`
+Con `cv2.solvePnP` obtenemos dos vectores: rvec y tvec, que representan rotación y traslación, respectivamente. Para construir la matriz RT de la cámara al tag, primero convertimos el vector de rotación a una matriz de 3x3 con cv2.Rodrigues(rvec) y nos aseguramos de que tvec tenga forma (3, 1). Con eso, construimos la matriz `T_cam_tag`.
 
 ### 3. Construir una matriz de transformación homogénea que representa la pose (posición y orientación) del tag en el mundo (mapa).
 
-Esta matriz se hace con los datos del tag visto:
+Esta matriz se construye con los datos del tag detectado:
 ``` py 
 tag_id = r.tag_id
 tag_key = f"tag_{tag_id}"
@@ -81,7 +81,7 @@ if tag_key not in tags:
 
 x_tag, y_tag, z_tag, yaw_tag = tags[tag_key]["position"]
 ```
-Ya con esto simplemente hacemos la matriz `T_map_tag` pero dejamos fija siempre la altura en z de 0.8, que es el dato que se nos da de los AprilTag:
+Ya con esto simplemente hacemos la matriz `T_map_tag` pero dejamos fija siempre la altura en "z" de 0.8, que es el dato que se nos da de los AprilTag:
 
 ```py
 T_map_tag = np.array([
@@ -94,9 +94,45 @@ T_map_tag = np.array([
 
 ### 4. Conseguimos la matriz de transformación del mapa a la cámara obteniendo posición y orientación del robot.
 
+La matriz que necesitamos es en base a lo siguiente:
+```py
+T_map_cam = T_map_tag @ T_tag_cam
+```
+La matriz `T_map_tag` la conseguimos en el anterior punto pero la matriz de `T_tag_cam` tenemos que usar la primera matriz que conseguimos en el punto 2 pero la inversa, además hay que tener en cuenta que esta matriz debe multiplicarse por una matriz que llamamos "rotation_matrix" antes de aplicarla en la ecuación final. Esto se debe a que OpenCV y Gazebo utilizan sistemas de coordenadas distintos. En OpenCV, el eje X apunta hacia la derecha, el eje Y hacia abajo y el eje Z hacia adelante, todos relativos a la cámara. En cambio, en Gazebo, el eje X apunta al este, el Y al norte y el Z hacia arriba. Para poder convertir las coordenadas de OpenCV al sistema que usa Gazebo, es necesario aplicar dos rotaciones: primero una rotación de -90° alrededor del eje X, y luego otra de -90° alrededor del eje Z. Entonces tenemos lo siguiente:
 
+```py
+# Calcular inversa T_tag_cam
+T_tag_cam = np.linalg.inv(T_cam_tag)
+x_axis_rotation_matrix = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]])
+z_axis_rotation_matrix = np.array([[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
+rotation_matrix = z_axis_rotation_matrix @ x_axis_rotation_matrix
+T_tag_cam = rotation_matrix @ T_tag_cam
+
+T_map_cam = T_map_tag @ T_tag_cam
+```
+
+Finalmente, con T_map_cam ya podemos obtener la posición (x, y) del robot (o de la cámara, que varía muy poco) y su orientación, que para esta tenemos que aplicar una fórmula para sacarla desde la matriz de rotación, que esta puesto asi por si hubiera una inclinación inesperada (por ejemplo, si pasara por encima de algo), teniendo lo siguiente:
+
+```py
+# Posición del robot en el mapa
+camera_pos = T_map_cam[:3, 3]
+
+# Orientación (yaw) del robot
+R = T_map_cam[:3, :3]  # world2cam
+
+# Calcular theta
+theta = np.arctan2(-R[2, 0], np.sqrt(R[0, 0]**2 + R[1, 0]**2))
+
+# Calcular yaw con compensación
+cos_theta = np.cos(theta)
+yaw_est = np.arctan2(R[1, 0] / cos_theta, R[0, 0] / cos_theta) + np.pi / 2
+```
+
+Con esto ya podemos saber dónde se encuentra el robot y hacia dónde está mirando, siempre y cuando esté viendo un AprilTag. Si no, debemos confiar en la odometría del robot.
 
 # Conclusión
+Con lo implementado no obtenemos una precisión del 100%, pero sí es bastante acertada, como se puede apreciar en los siguientes vídeos:
+
 [final_1.webm](https://github.com/user-attachments/assets/a39837be-cf00-4d8f-94b3-a7a361aa6e22)
 
 [final_2.webm](https://github.com/user-attachments/assets/fbac1c29-7fdd-4059-a2ac-8c3ae03fd457)
