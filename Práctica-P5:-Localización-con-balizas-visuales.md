@@ -38,7 +38,7 @@ Para obtener la posición se tienen que seguir los siguientes pasos:
 
 ### 1. Detectar e identificar las balizas.
 
-Este es el paso más sencillo donde solo tenemos qui obtener la imagen, transformarla a escala de grises y usar ```detector.detect(gray)```, que, en caso de ver alguna baliza, nos devolverá los datos del AprilTag.
+Este es el paso más sencillo donde solo tenemos que obtener la imagen, transformarla a escala de grises y usar ```detector.detect(gray)```, que, en caso de ver alguna baliza, nos devolverá los datos del AprilTag.
 
 ### 2. Usar PnP (Perspective-n-Point) de OpenCV para estimar la posición relativa 3D entre la cámara y la baliza observada.
 
